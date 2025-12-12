@@ -1,0 +1,604 @@
+---
+title: "METGE Baseline Report"
+author: "Dorcus"
+date: "`r Sys.Date()`"
+output: word_document
+---
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Needed Libraries
+
+```{r Loading Libraries}
+library(tidyverse)
+library(readxl)
+```
+
+## Importing the data
+
+```{r Importing data}
+
+# Baseline data
+METGE_baseline <- read_excel("Bulambuli METGE Baseline.xlsx")
+
+```
+
+# Data cleaning
+
+```{r Cleaning data}
+# Replace all occurrences of "---" with NA ------------------------------------------
+
+METGE_baseline <- METGE_baseline %>% 
+      mutate_all(~ ifelse(. == "---", NA, .))
+
+clean_METGE_baseline <- METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.socio_demographics."), 
+              contains("form.question1.socio_demographics."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.assets."), 
+              contains("form.question1.assets."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.projects."), 
+              contains("form.question1.projects."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.question17."), 
+              contains("form.question1.question17."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.food_security."), 
+              contains("form.question1.food_security."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "food."), 
+              contains("food."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.ppi_uganda."), 
+              contains("form.question1.ppi_uganda."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.hh_Income."), 
+              contains("form.question1.hh_Income."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.hh_consumption.food_security_new."), 
+              contains("form.question1.hh_consumption.food_security_new."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.hh_consumption.Q191."), 
+              contains("form.question1.hh_consumption.Q191."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.hh_consumption."), 
+              contains("form.question1.hh_consumption."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.shared_purpose_1."), 
+              contains("form.question1.shared_purpose_1."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.shared_purpose_2."), 
+              contains("form.question1.shared_purpose_2."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.collective_action_1."), 
+              contains("form.question1.collective_action_1."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.collective_action_2."), 
+              contains("form.question1.collective_action_2."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.community_meetings."), 
+              contains("form.question1.community_meetings."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.trust."), 
+              contains("form.question1.trust."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.civic_engagement."), 
+              contains("form.question1.civic_engagement."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.savings."), 
+              contains("form.question1.savings."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.community_groups."), 
+              contains("form.question1.community_groups."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.benefiting_from_fcap."), 
+              contains("form.question1.benefiting_from_fcap."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.community_leadership."), 
+              contains("form.question1.community_leadership."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.fcap_group_questions."), 
+              contains("form.question1.fcap_group_questions."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "rates."), 
+              contains("rates."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.community_leadership_group."), 
+              contains("form.question1.community_leadership_group."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% rename( Q201_1 = Q201, Q202_1 = Q202)
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.land_ownership_and_use."), 
+              contains("form.question1.land_ownership_and_use."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.crop_production_csa."), 
+              contains("form.question1.crop_production_csa."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.livestock_production_csa."), 
+              contains("form.question1.livestock_production_csa."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.Tree_Planting."), 
+              contains("form.question1.Tree_Planting."))
+
+clean_METGE_baseline <- clean_METGE_baseline %>% 
+  rename_with(~ str_remove(., "form.question1.agricultural_advisory_services."), 
+              contains("form.question1.agricultural_advisory_services."))
+```
+
+# Adding variables Sex of HHH
+
+```{r}
+# Adding a variable defining sex of household head
+clean_METGE_baseline$hhh_sex <- clean_METGE_baseline$Q008
+
+# Create the age_cat variable
+# Adding a variable defining age of household head
+clean_METGE_baseline$Q010 <- as.numeric(clean_METGE_baseline$Q010)
+clean_METGE_baseline$hhh_age <- clean_METGE_baseline$Q010
+clean_METGE_baseline$hhh_age <- ifelse(is.na(clean_METGE_baseline$hhh_age), 
+                                   clean_METGE_baseline$Q010, clean_METGE_baseline$hhh_age)
+clean_METGE_baseline$age_cat <- 1
+clean_METGE_baseline$age_cat[clean_METGE_baseline$hhh_age >= 30] <- 2
+clean_METGE_baseline$age_cat <- factor(clean_METGE_baseline$age_cat, levels = c(1, 2), 
+                                   labels = c("Youths", "Adults"))
+
+# Creating marital status binary variable
+clean_METGE_baseline$marital_status <- ifelse(clean_METGE_baseline$Q011 == 2, "Married", "Single")
+
+# Creating hhh_size variable
+clean_METGE_baseline$Q016 <- as.numeric(clean_METGE_baseline$Q016)
+
+clean_METGE_baseline$hh_size <- ifelse(clean_METGE_baseline$Q016 > 5, "Above 5", "0-5")
+
+# Creating educ_level variable
+
+clean_METGE_baseline$educ_level <- ifelse(clean_METGE_baseline$Q009 == 1, "No education", "Some education")
+
+table(clean_METGE_baseline$hhh_sex)
+```
+
+# Demographic Characteristics
+```{r Demographic Characteristics}
+
+# Selecting key demographic data
+dem_data <- clean_METGE_baseline %>% select("hhh_sex","hhh_age","age_cat","marital_status",
+                       "educ_level","hh_size")
+
+dem_data$hhh_sex <- factor(dem_data$hhh_sex)
+dem_data$hhh_age <- as.numeric(dem_data$hhh_age)
+dem_data$age_cat <- factor(dem_data$age_cat)
+dem_data$marital_status <- factor(dem_data$marital_status)
+dem_data$educ_level <- factor(dem_data$educ_level)
+dem_data$hh_size <- factor(dem_data$hh_size)
+
+dem_data %>%
+  gtsummary::tbl_summary(missing_text = "(Missing)", by = "hhh_sex") %>%
+  gtsummary::add_p()
+```
+
+
+
+# Land ownership and use .............................................................
+
+# Who owns the land you are currently living in and utilising?
+
+# % of individuals who say they live and utilize their own land
+
+```{r % of individuals who say they live and utilize their own land}
+      
+table(clean_METGE_baseline$Q201, useNA = "ifany")
+
+land_owners <- clean_METGE_baseline %>% 
+  mutate(Q201_split = str_split(Q201, pattern = "\\s+")) %>% 
+  unnest(Q201_split) %>%                 
+  filter(!is.na(Q201_split)) %>% 
+  mutate(Q201_split = as.integer(Q201_split)) %>% 
+  count(Q201_split, name = "n") %>% 
+  mutate(percent = round(n / sum(n) * 100, 1))
+```
+
+
+
+# How do you utilise the current land?
+
+# % distribution of how HHs utilize their land
+
+```{r % % distribution of how HHs utilize their land}
+table(clean_METGE_baseline$Q202, useNA = "ifany")
+
+land_utilization <- clean_METGE_baseline %>% 
+  mutate(Q202_split = str_split(Q202, pattern = "\\s+")) %>% 
+  unnest(Q202_split) %>%                 
+  filter(!is.na(Q202_split)) %>% 
+  mutate(Q202_split = as.integer(Q202_split)) %>% 
+  count(Q202_split, name = "n") %>% 
+  mutate(percent = round(n / sum(n) * 100, 1))
+```
+
+# Where does your household cultivate?
+
+
+```{r Where does your household cultivate?}
+table(clean_METGE_baseline$Q203, useNA = "ifany")
+
+cultivate_where <- clean_METGE_baseline %>% 
+  mutate(Q203_split = str_split(Q203, pattern = "\\s+")) %>% 
+  unnest(Q203_split) %>%                 
+  filter(!is.na(Q203_split)) %>% 
+  mutate(Q203_split = as.integer(Q203_split)) %>% 
+  count(Q203_split, name = "n") %>% 
+  mutate(percent = round(n / sum(n) * 100, 1))
+ 
+```
+
+# What is the total size of land that your household has access to, in acres?
+
+```{r What is the total size of land that your household has access to, in acres?}
+
+clean_METGE_baseline$Q204 <- as.numeric(clean_METGE_baseline$Q204, useNA = "ifany")
+
+# Inspect data for outliers
+clean_METGE_baseline %>% arrange(desc(Q204)) %>% select(Q204) %>% head(20)
+
+# Recalculate stats excluding various errors
+land_clean <- clean_METGE_baseline %>% 
+  filter(Q204 <= 100 | is.na(Q204))
+
+summary(land_clean$Q204)
+```
+
+# Who is the person with authority to make MAJOR decisions regarding use of this land by this household?
+
+```{r Who is the person with authority to make MAJOR decisions regarding use of this land by this household?}
+
+clean_METGE_baseline$Q205 <- as.numeric(clean_METGE_baseline$Q205)
+
+tab <- table(clean_METGE_baseline$Q205)
+
+round(prop.table(tab) * 100, 1)
+
+```
+
+# In the past 6 months, has your household been involved in any agricultural activities?
+
+```{r In the past 6 months, has your household been involved in any agricultural activities?}
+
+tab1 <- as.numeric(table(clean_METGE_baseline$Q206))
+
+round(prop.table(tab1) * 100, 1)
+```
+
+# Which agricultural activity is your household mainly involved in?
+
+```{r Which agricultural activity is your household mainly involved in?}
+
+tab3 <- table(clean_METGE_baseline$Q207, useNA = "ifany")
+
+tab3_new <- tab3[!is.na(names(tab3))]
+
+round(prop.table(tab3_new) * 100, 1)
+```
+
+Climate Resilience Technologies and Practices in Crop Production............................
+
+
+# Are you aware of any measures/approaches that can be used to conserve the environment during crop production?
+
+```{r Are you aware of any measures/approaches that can be used to conserve the environment during crop production?}
+
+tab4 <- table(clean_METGE_baseline$Q301, useNA = "ifany")
+
+tab4_new <- tab4[!is.na(names(tab4))]
+
+round(prop.table(tab4_new) * 100, 1)
+```
+
+
+
+# If Yes, what practices are you aware of?
+
+```{r If Yes, what practices are you aware of?}
+
+table(clean_METGE_baseline$Q302)
+
+table(clean_METGE_baseline$Q302, useNA = "ifany")
+
+practices <- clean_METGE_baseline %>% 
+  mutate(Q302_split = str_split(Q302, pattern = "\\s+")) %>% 
+  unnest(Q302_split) %>%                 
+  filter(!is.na(Q302_split)) %>% 
+  mutate(Q302_split = as.integer(Q302_split)) %>% 
+  count(Q302_split, name = "n") %>% 
+  mutate(percent = round(n / sum(n) * 100, 1))
+```
+
+
+# Which of these practices have you practised/adopted in the last two seasons?
+
+```{r Which of these practices have you practised/adopted in the last two seasons?}
+
+table(clean_METGE_baseline$Q303, useNA = "ifany")
+
+adopted <- clean_METGE_baseline %>% 
+  mutate(Q303_split = str_split(Q303, pattern = "\\s+")) %>% 
+  unnest(Q303_split) %>%                 
+  filter(!is.na(Q303_split)) %>% 
+  mutate(Q303_split = as.integer(Q303_split)) %>% 
+  count(Q303_split, name = "n") %>% 
+  mutate(percent = round(n / sum(n) * 100, 1))
+```
+
+
+# Climate Resilience Technologies and Practices in Livestock Production ..................................................
+
+# Are you aware of any livestock production measures/approaches that can be used to conserve the environment?
+
+```{r Are you aware of any livestock production measures/approaches that can be used to conserve the environment?}
+
+table(clean_METGE_baseline$Q401)
+
+tab5 <- table(clean_METGE_baseline$Q401, useNA = "ifany")
+
+tab5_new <- tab5[!is.na(names(tab5))]
+
+round(prop.table(tab5_new) * 100, 1)
+```
+
+# If Yes, what practices are you aware of?
+
+```{r If Yes, what practices are you aware of?}
+
+table(clean_METGE_baseline$Q402, useNA = "ifany")
+
+livestock_practices <- clean_METGE_baseline %>% 
+  mutate(Q402_split = str_split(Q402, pattern = "\\s+")) %>% 
+  unnest(Q402_split) %>%                 
+  filter(!is.na(Q402_split)) %>% 
+  mutate(Q402_split = as.integer(Q402_split)) %>% 
+  count(Q402_split, name = "n") %>% 
+  mutate(percent = round(n / sum(n) * 100, 1))
+```
+
+# Which of these practices have you practised/adopted in the last two seasons?
+
+```{r Which of these practices have you practised/adopted in the last two seasons}
+
+table(clean_METGE_baseline$Q403, useNA = "ifany")
+
+livestock_adopted <- clean_METGE_baseline %>% 
+  mutate(Q403_split = str_split(Q403, pattern = "\\s+")) %>% 
+  unnest(Q403_split) %>%                 
+  filter(!is.na(Q403_split)) %>% 
+  mutate(Q403_split = as.integer(Q403_split)) %>% 
+  count(Q403_split, name = "n") %>% 
+  mutate(percent = round(n / sum(n) * 100, 1))
+```
+
+# Tree Planting.......................................................
+
+# Which fruit tree species used to grow on your farm?
+
+```{r Which fruit tree species used to grow on your farm?}
+
+table(clean_METGE_baseline$Q501, useNA = "ifany")
+
+fruit_used <- clean_METGE_baseline %>% 
+  mutate(Q501_split = str_split(Q501, "\\s+")) %>% 
+  unnest(Q501_split) %>% 
+  filter(!is.na(Q501_split), Q501_split != "") %>% 
+  mutate(Q501_split = suppressWarnings(as.integer(Q501_split))) %>% 
+  filter(!is.na(Q501_split)) %>% 
+  count(Q501_split, name = "n") %>% 
+  mutate(percent = round(n / sum(n) * 100, 1))
+```
+
+
+# Which fruit tree species still exist?
+
+```{r Which fruit tree species still exist?}
+table(clean_METGE_baseline$Q502, useNA = "ifany")
+
+fruit_exist <- clean_METGE_baseline %>% 
+  mutate(Q502_split = str_split(Q502, "\\s+")) %>% 
+  unnest(Q502_split) %>% 
+  filter(!is.na(Q502_split), Q502_split != "") %>% 
+  mutate(Q502_split = suppressWarnings(as.integer(Q502_split))) %>% 
+  filter(!is.na(Q502_split)) %>% 
+  count(Q502_split, name = "n") %>% 
+  mutate(percent = round(n / sum(n) * 100, 1))
+
+```
+
+# Which fruit tree species would you like to plant on your land?
+
+```{r Which fruit tree species would you like to plant on your land}
+
+table(clean_METGE_baseline$Q503, useNA = "ifany")
+
+fruit_plant <- clean_METGE_baseline %>% 
+  mutate(Q503_split = str_split(Q503, "\\s+")) %>% 
+  unnest(Q503_split) %>% 
+  filter(!is.na(Q503_split), Q503_split != "") %>% 
+  mutate(Q503_split = suppressWarnings(as.integer(Q503_split))) %>% 
+  filter(!is.na(Q503_split)) %>% 
+  count(Q503_split, name = "n") %>% 
+  mutate(percent = round(n / sum(n) * 100, 1))
+
+```
+
+# Which timber and other tree species used to grow on your farm?
+
+```{r Which timber and other tree species used to grow on your farm?}
+
+table(clean_METGE_baseline$Q504, useNA = "ifany")
+
+timber_used <- clean_METGE_baseline %>% 
+  mutate(Q504_split = str_split(Q504, "\\s+")) %>% 
+  unnest(Q504_split) %>% 
+  filter(!is.na(Q504_split), Q504_split != "") %>% 
+  mutate(Q504_split = suppressWarnings(as.integer(Q504_split))) %>% 
+  filter(!is.na(Q504_split)) %>% 
+  count(Q504_split, name = "n") %>% 
+  mutate(percent = round(n / sum(n) * 100, 1))
+```
+
+# Which timber and other tree species still exist?
+
+```{r Which timber and other tree species still exist?}
+
+table(clean_METGE_baseline$Q505, useNA = "ifany")
+
+timber_exist <- clean_METGE_baseline %>% 
+  mutate(Q505_split = str_split(Q505, "\\s+")) %>% 
+  unnest(Q505_split) %>% 
+  filter(!is.na(Q505_split), Q505_split != "") %>% 
+  mutate(Q505_split = suppressWarnings(as.integer(Q505_split))) %>% 
+  filter(!is.na(Q505_split)) %>% 
+  count(Q505_split, name = "n") %>% 
+  mutate(percent = round(n / sum(n) * 100, 1))
+```
+
+# Why are the other species no longer existing on your farm?
+
+```{r Why are the other species no longer existing on your farm?}
+
+table(clean_METGE_baseline$Q506, useNA = "ifany")
+
+species <- clean_METGE_baseline %>% 
+  mutate(Q506_split = str_split(Q506, "\\s+")) %>% 
+  unnest(Q506_split) %>% 
+  filter(!is.na(Q506_split), Q506_split != "") %>% 
+  mutate(Q506_split = suppressWarnings(as.integer(Q506_split))) %>% 
+  filter(!is.na(Q506_split)) %>% 
+  count(Q506_split, name = "n") %>% 
+  mutate(percent = round(n / sum(n) * 100, 1))
+```
+
+# Which tree species would you like to plant on your land?
+
+```{r Which tree species would you like to plant on your land?}
+
+table(clean_METGE_baseline$Q507, useNA = "ifany")
+
+species_plant <- clean_METGE_baseline %>% 
+  mutate(Q507_split = str_split(Q507, "\\s+")) %>% 
+  unnest(Q507_split) %>% 
+  filter(!is.na(Q507_split), Q507_split != "") %>% 
+  mutate(Q507_split = suppressWarnings(as.integer(Q507_split))) %>% 
+  filter(!is.na(Q507_split)) %>% 
+  count(Q507_split, name = "n") %>% 
+  mutate(percent = round(n / sum(n) * 100, 1))
+```
+
+
+# Has this household ever received any agricultural advisory service within the last 12 months?
+
+```{r Has this household ever received any agricultural advisory service within the last 12 months?}
+
+table(clean_METGE_baseline$Q601)
+
+tab6 <- table(clean_METGE_baseline$Q601, useNA = "ifany")
+
+tab6_new <- tab6[!is.na(names(tab6))]
+
+round(prop.table(tab6_new) * 100, 1)
+```
+
+# What type of agricultural extension service did you receive?
+
+
+```{r What type of agricultural extension service did you receive?}
+
+table(clean_METGE_baseline$Q602, useNA = "ifany")
+
+extention_service <- clean_METGE_baseline %>% 
+  mutate(Q602_split = str_split(Q602, "\\s+")) %>% 
+  unnest(Q602_split) %>% 
+  filter(!is.na(Q602_split), Q602_split != "") %>% 
+  mutate(Q602_split = suppressWarnings(as.integer(Q602_split))) %>% 
+  filter(!is.na(Q602_split)) %>% 
+  count(Q602_split, name = "n") %>% 
+  mutate(percent = round(n / sum(n) * 100, 1))
+```
+
+
+# From what kind of provider did you receive advisory services between Jan 2022 &amp; Dec 2024?
+
+```{r From what kind of provider did you receive advisory services between Jan 2022 &amp; Dec 2024?}
+
+table(clean_METGE_baseline$Q603, useNA = "ifany")
+
+extention_provider <- clean_METGE_baseline %>% 
+  mutate(Q603_split = str_split(Q603, "\\s+")) %>% 
+  unnest(Q603_split) %>% 
+  filter(!is.na(Q603_split), Q603_split != "") %>% 
+  mutate(Q603_split = suppressWarnings(as.integer(Q603_split))) %>% 
+  filter(!is.na(Q603_split)) %>% 
+  count(Q603_split, name = "n") %>% 
+  mutate(percent = round(n / sum(n) * 100, 1))
+
+
+```
+
+# How satisfied were you with the quality of service provided?
+
+```{r How satisfied were you with the quality of service provided?}
+
+table(clean_METGE_baseline$Q604)
+
+tab7 <- table(clean_METGE_baseline$Q604, useNA = "ifany")
+
+tab7_new <- tab7[!is.na(names(tab7))]
+
+round(prop.table(tab7_new) * 100, 1)
+
+```
+
+
+# Did you pay for the services?
+
+# % of households starting income-generating activities to boost their income
+
+```{r % of households starting income-generating activities to boost their income}
+
+table(clean_METGE_baseline$Q605)
+
+tab8 <- table(clean_METGE_baseline$Q605, useNA = "ifany")
+
+tab8_new <- tab8[!is.na(names(tab8))]
+
+round(prop.table(tab8_new) * 100, 1)
+```
+
