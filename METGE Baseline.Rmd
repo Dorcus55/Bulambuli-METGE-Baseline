@@ -22,7 +22,7 @@ library(readxl)
 ```{r Importing data}
 
 # Baseline data
-METGE_baseline <- read_excel("Bulambuli METGE Baseline.xlsx")
+BUL_baseline <- read_excel("Bulambuli METGE Baseline.xlsx")
 
 ```
 
@@ -31,135 +31,143 @@ METGE_baseline <- read_excel("Bulambuli METGE Baseline.xlsx")
 ```{r Cleaning data}
 # Replace all occurrences of "---" with NA ------------------------------------------
 
-METGE_baseline <- METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
       mutate_all(~ ifelse(. == "---", NA, .))
 
-clean_METGE_baseline <- METGE_baseline %>% 
+BUL_baseline <- METGE_baseline %>% 
   rename_with(~ str_remove(., "form.question1.socio_demographics."), 
               contains("form.question1.socio_demographics."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.assets."), 
               contains("form.question1.assets."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.projects."), 
               contains("form.question1.projects."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.question17."), 
               contains("form.question1.question17."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.food_security."), 
               contains("form.question1.food_security."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "food."), 
               contains("food."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.ppi_uganda."), 
               contains("form.question1.ppi_uganda."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.hh_Income."), 
               contains("form.question1.hh_Income."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.hh_consumption.food_security_new."), 
               contains("form.question1.hh_consumption.food_security_new."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.hh_consumption.Q191."), 
               contains("form.question1.hh_consumption.Q191."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.hh_consumption."), 
               contains("form.question1.hh_consumption."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.shared_purpose_1."), 
               contains("form.question1.shared_purpose_1."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.shared_purpose_2."), 
               contains("form.question1.shared_purpose_2."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.collective_action_1."), 
               contains("form.question1.collective_action_1."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.collective_action_2."), 
               contains("form.question1.collective_action_2."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.community_meetings."), 
               contains("form.question1.community_meetings."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.trust."), 
               contains("form.question1.trust."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.civic_engagement."), 
               contains("form.question1.civic_engagement."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.savings."), 
               contains("form.question1.savings."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.community_groups."), 
               contains("form.question1.community_groups."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.benefiting_from_fcap."), 
               contains("form.question1.benefiting_from_fcap."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.community_leadership."), 
               contains("form.question1.community_leadership."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.fcap_group_questions."), 
               contains("form.question1.fcap_group_questions."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "rates."), 
               contains("rates."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.community_leadership_group."), 
               contains("form.question1.community_leadership_group."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% rename( Q201_1 = Q201, Q202_1 = Q202)
+BUL_baseline <- BUL_baseline %>% rename( Q201_1 = Q201, Q202_1 = Q202)
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.land_ownership_and_use."), 
               contains("form.question1.land_ownership_and_use."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.crop_production_csa."), 
               contains("form.question1.crop_production_csa."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.livestock_production_csa."), 
               contains("form.question1.livestock_production_csa."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.Tree_Planting."), 
               contains("form.question1.Tree_Planting."))
 
-clean_METGE_baseline <- clean_METGE_baseline %>% 
+BUL_baseline <- BUL_baseline %>% 
   rename_with(~ str_remove(., "form.question1.agricultural_advisory_services."), 
               contains("form.question1.agricultural_advisory_services."))
 ```
 
+
+# Creating dataset for METGE
+
+```{r Creating dataset for METGE}
+clean_METGE_baseline <- BUL_baseline %>% filter(arm == 1)
+```
+
+
 # Adding variables Sex of HHH
 
-```{r}
+```{r Adding variables Sex of HHH}
 # Adding a variable defining sex of household head
 clean_METGE_baseline$hhh_sex <- clean_METGE_baseline$Q008
 
@@ -193,7 +201,7 @@ table(clean_METGE_baseline$hhh_sex)
 ```{r Demographic Characteristics}
 
 # Selecting key demographic data
-dem_data <- clean_METGE_baseline %>% select("hhh_sex","hhh_age","age_cat","marital_status",
+dem_data <- clean_METGE_baseline %>% select("arm", "hhh_sex","hhh_age","age_cat","marital_status",
                        "educ_level","hh_size")
 
 dem_data$hhh_sex <- factor(dem_data$hhh_sex)
@@ -204,7 +212,7 @@ dem_data$educ_level <- factor(dem_data$educ_level)
 dem_data$hh_size <- factor(dem_data$hh_size)
 
 dem_data %>%
-  gtsummary::tbl_summary(missing_text = "(Missing)", by = "hhh_sex") %>%
+  gtsummary::tbl_summary(missing_text = "(Missing)", by = "arm") %>%
   gtsummary::add_p()
 ```
 
@@ -230,12 +238,12 @@ land_owners <- clean_METGE_baseline %>%
 ```
 
 
-
 # How do you utilise the current land?
 
 # % distribution of how HHs utilize their land
 
 ```{r % % distribution of how HHs utilize their land}
+
 table(clean_METGE_baseline$Q202, useNA = "ifany")
 
 land_utilization <- clean_METGE_baseline %>% 
@@ -295,6 +303,7 @@ round(prop.table(tab) * 100, 1)
 
 ```{r In the past 6 months, has your household been involved in any agricultural activities?}
 
+table(clean_METGE_baseline$Q206)
 tab1 <- as.numeric(table(clean_METGE_baseline$Q206))
 
 round(prop.table(tab1) * 100, 1)
@@ -330,8 +339,6 @@ round(prop.table(tab4_new) * 100, 1)
 # If Yes, what practices are you aware of?
 
 ```{r If Yes, what practices are you aware of?}
-
-table(clean_METGE_baseline$Q302)
 
 table(clean_METGE_baseline$Q302, useNA = "ifany")
 
@@ -568,8 +575,6 @@ extention_provider <- clean_METGE_baseline %>%
   filter(!is.na(Q603_split)) %>% 
   count(Q603_split, name = "n") %>% 
   mutate(percent = round(n / sum(n) * 100, 1))
-
-
 ```
 
 # How satisfied were you with the quality of service provided?
@@ -578,7 +583,9 @@ extention_provider <- clean_METGE_baseline %>%
 
 table(clean_METGE_baseline$Q604)
 
-tab7 <- table(clean_METGE_baseline$Q604, useNA = "ifany")
+clean_METGE_baseline$Q604_new <- ifelse(clean_METGE_baseline$Q604 == 1 | clean_METGE_baseline$Q604 == 2, 1,0)
+
+tab7 <- table(clean_METGE_baseline$Q604_new, useNA = "ifany")
 
 tab7_new <- tab7[!is.na(names(tab7))]
 
