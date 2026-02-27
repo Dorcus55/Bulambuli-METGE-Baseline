@@ -162,6 +162,8 @@ BUL_baseline <- BUL_baseline %>%
 
 ```{r Creating dataset for METGE}
 clean_METGE_baseline <- BUL_baseline %>% filter(arm == 1)
+
+table(clean_METGE_baseline$Q002)
 ```
 
 
